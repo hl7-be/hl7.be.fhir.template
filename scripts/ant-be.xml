@@ -1,22 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="ProcessIg">
   <import file="ant.xml" as="base"/>
-  <target name="prepareDiagramSource">
-    <property name="dir.lib" value="${ig.template}/scripts"/>
-
-    <property name="dir.scenarios" value="${ig.temp}/scenarios"/>
-    <mkdir dir="${dir.scenarios}"/>
-    <!-- <input message="Press Return key to continue..."/> -->
-    <xslt basedir="${ig.temp}" includes="ExampleScenario*.xml" destdir="${dir.scenarios}" extension=".plantuml" style="${ig.scripts}/diagram.xslt"/>
-  </target>
-  <target name="renderDiagram" depends="prepareDiagramSource">
-
-    <java jar="${dir.lib}/plantuml.jar" fork="true">
-      <jvmarg line="-Dfile.encoding=UTF-8"/>
-      <arg line="-tsvg -o &quot;${dir.scenarios}&quot; &quot;${dir.scenarios}/*.plantuml&quot;"/>
-    </java>
-  </target>
-  <target name="createExampleScenarioPage" depends="renderDiagram" extensionOf="onGenerate.extend">
+  <target name="createExampleScenarioPage" extensionOf="onGenerate.extend">
     <xslt basedir="${ig.temp}" includes="ExampleScenario*.xml" destdir="${dir.temp.includes}" extension=".xhtml" style="${ig.scripts}/sequence.xslt"/>
     <xslt basedir="${ig.temp}" includes="ExampleScenario*.xml" destdir="${dir.temp.includes}" extension="-description.xhtml" style="${ig.scripts}/description.xslt"/>
     <xslt basedir="${ig.temp}" includes="ExampleScenario*.xml" destdir="${dir.temp.includes}" extension="-resources.xhtml" style="${ig.scripts}/resources.xslt"/>

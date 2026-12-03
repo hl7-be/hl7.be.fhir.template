@@ -22,8 +22,7 @@
 
   {% include ExampleScenario-{{[id]}}.xhtml %} 
   <br/>
-<!--  <img alt="Scenario diagram" src="ExampleScenario-{{[id]}}.svg"/> -->
-  <object type="image/svg+xml" data="scenarios/ExampleScenario-{{[id]}}.svg"></object>
+  {% include ExampleScenario-{{[id]}}-process-diagram.xhtml %}
   
   
   <a name="root"> </a>
