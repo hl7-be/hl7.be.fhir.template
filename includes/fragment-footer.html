@@ -1,13 +1,13 @@
-<!-- {{site.data.fhir.ig.publisher}} -->
-<!-- {{site.data.fhir.ig.status}} -->
 {% if site.data.fhir.ig.publisher == "eHealth Platform" and site.data.fhir.ig.status != "draft" %}
 Links:
 <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets}}toc.html">Table of Contents</a> |
 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+{% comment %}Dashboard links come from the IG's features data: only http(s) links are shown, escaped.{% endcomment %}
 {% for feedbacklink in site.data.features.feedback %}
-  {% if feedbacklink.dashboard %}
-    | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{feedbacklink.dashboard.url}}">{{feedbacklink.dashboard.label}}</a>
-  {% endif %}
+  {% assign dashurl = feedbacklink.dashboard.url | strip %}{% assign scheme7 = dashurl | slice: 0, 7 | downcase %}{% assign scheme8 = dashurl | slice: 0, 8 | downcase %}
+  {% if feedbacklink.dashboard and dashurl != '' %}{% if scheme7 == 'http://' or scheme8 == 'https://' %}
+    | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{dashurl | escape}}">{{feedbacklink.dashboard.label | escape}}</a>
+  {% endif %}{% endif %}
 {% endfor %}
 
 <span class="footer-logos-row">
@@ -21,8 +21,8 @@ Links:
 {% else %}
 Links: <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets}}toc.html">Table of Contents</a> |
                  <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a> |
-                 {% for feedbacklink in site.data.features.feedback %}{% if feedbacklink.dashboard %}<a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{feedbacklink.dashboard.url}}">{{feedbacklink.dashboard.label}}</a> |{% endif %}{% endfor %}
-                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{site.data.fhir.canonical}}/history.html">Version History</a> |
+                 {% for feedbacklink in site.data.features.feedback %}{% assign dashurl = feedbacklink.dashboard.url | strip %}{% assign scheme7 = dashurl | slice: 0, 7 | downcase %}{% assign scheme8 = dashurl | slice: 0, 8 | downcase %}{% if feedbacklink.dashboard and dashurl != '' %}{% if scheme7 == 'http://' or scheme8 == 'https://' %}<a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{dashurl | escape}}">{{feedbacklink.dashboard.label | escape}}</a> |{% endif %}{% endif %}{% endfor %}
+                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{site.data.fhir.canonical | escape}}/history.html">Version History</a> |
                  <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="{{site.data.fhir.path}}license.html"><img style="border-style: none;" alt="CC-BY" src="{{site.data.info.assets}}assets/images/cc-by.png" height="17"/></a>
 <!-- no fitting stylesheet found (status/publisher)-->
 {% endif %}
